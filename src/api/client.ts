@@ -2,6 +2,7 @@
 
 import type {
     SupermarketListResponse,
+    ProductListResponse,
     EvaluateRequest,
     EvaluateResponse,
 } from './types';
@@ -32,6 +33,11 @@ async function handleResponse<T>(response: Response): Promise<T> {
 export async function getSupermarkets(): Promise<SupermarketListResponse> {
     const response = await fetch(`${BASE_URL}/supermarkets`);
     return handleResponse<SupermarketListResponse>(response);
+}
+
+export async function getProducts(limit: number = 100): Promise<ProductListResponse> {
+    const response = await fetch(`${BASE_URL}/products?limit=${limit}`);
+    return handleResponse<ProductListResponse>(response);
 }
 
 export async function evaluate(

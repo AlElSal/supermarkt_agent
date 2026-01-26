@@ -57,6 +57,19 @@ export interface SupermarketListResponse {
     supermarkets: SupermarketMeta[];
 }
 
+export interface Product {
+    id: number;
+    product_name: string;
+    quantity?: string;
+    brands?: string;
+    categories?: string;
+}
+
+export interface ProductListResponse {
+    products: Product[];
+    total: number;
+}
+
 export interface RankedStoreRef {
     store_id: string;
     supermarket: SupermarketId;

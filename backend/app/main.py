@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api import evaluate, supermarkets
+from app.api import evaluate, supermarkets, products
 from app.settings import settings
 
 app = FastAPI(
@@ -20,6 +20,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(supermarkets.router, tags=["supermarkets"])
+app.include_router(products.router, tags=["products"])
 app.include_router(evaluate.router, tags=["evaluate"])
 
 @app.get("/")

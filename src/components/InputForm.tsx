@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { SupermarketMeta, SupermarketId, CalculationMode } from '../api/types';
 import * as api from '../api/client';
+import { ProductSelector } from './ProductSelector';
 
 interface InputFormProps {
     onEvaluate: (formData: FormData) => void;
@@ -23,8 +24,9 @@ export interface FormData {
 
 export function InputForm({ onEvaluate, hasAcceptedSubstitutes, resolvedCoordinates }: InputFormProps) {
     const [supermarkets, setSupermarkets] = useState<SupermarketMeta[]>([]);
+    const [selectedProductNames, setSelectedProductNames] = useState<string[]>([]);
     const [formData, setFormData] = useState<FormData>({
-        shoppingList: '500g Flour\n2 Milk\nEggs\n1kg Butter',
+        shoppingList: '',
         street: '',
         houseNumber: '',
         postalCode: '',
@@ -62,7 +64,9 @@ export function InputForm({ onEvaluate, hasAcceptedSubstitutes, resolvedCoordina
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        onEvaluate(formData);
+        // Build shopping list from selected products
+        const shoppingList = selectedProductNames.join('\n');
+        onEvaluate({ ...formData, shoppingList });
     };
 
     const toggleSupermarket = (id: SupermarketId) => {
@@ -79,16 +83,8 @@ export function InputForm({ onEvaluate, hasAcceptedSubstitutes, resolvedCoordina
             <h2>Shopping List Evaluation</h2>
 
             <div className="form-group">
-                <label htmlFor="shoppingList">Shopping List (one item per line)</label>
-                <textarea
-                    id="shoppingList"
-                    value={formData.shoppingList}
-                    onChange={(e) =>
-                        setFormData({ ...formData, shoppingList: e.target.value })
-                    }
-                    rows={6}
-                    required
-                />
+                <label>Select Products</label>
+                <ProductSelector onSelectionChange={setSelectedProductNames} />
             </div>
 
             <div className="form-section">

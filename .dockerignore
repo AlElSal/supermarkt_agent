@@ -1,0 +1,48 @@
+# Node
+node_modules/
+npm-debug.log
+.npm
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Data (will be mounted as volume)
+data/*.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
