@@ -3,13 +3,13 @@ from app.core.models import (
     EvaluateRequest, EvaluateResponse, EvaluateRequestEcho
 )
 from app.core.parser import parse_shopping_list
-from app.providers.real import RealProvider
+from app.providers.example_grocery import ExampleGroceryProvider
 from app.core.engine import compare_supermarkets, calculate_distance
 
 router = APIRouter()
 
-# Real Provider Instance
-provider = RealProvider()
+# Example Grocery Provider Instance (uses data/example_grocery.db)
+provider = ExampleGroceryProvider()
 
 
 @router.post("/evaluate", response_model=EvaluateResponse)
